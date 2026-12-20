@@ -1,17 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getAllProjects } from "@/lib/projects";
-
-const BASE_URL = "https://office339.com";
+import { SITE_URL, allPaths } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getAllProjects().map((project) => ({
-    url: `${BASE_URL}/projects/${project.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [
-    { url: BASE_URL, lastModified: new Date() },
-    { url: `${BASE_URL}/about`, lastModified: new Date() },
-    ...projects,
-  ];
+  return allPaths().map((path) => ({ url: `${SITE_URL}${path === "/" ? "" : path}` }));
 }

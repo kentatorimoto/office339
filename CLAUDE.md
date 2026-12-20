@@ -2,115 +2,80 @@
 
 ## Project Purpose
 
-Portfolio website for **office339** — an art direction / curation / production practice founded in Shanghai (2006), now based in Tokachi, Hokkaido. The site showcases projects across three practice categories (Site, Urban, Interface) with bilingual (Japanese/English) content. Production URL: https://office339.com
+Website for **office339** — a practice that started in Shanghai (2006) and is now based in Tokachi, Hokkaido. The site presents Practice (projects), Research & Experiments, Chronology, About and Contact. Production URL: https://www.office339.com
+
+This branch (`local/editorial-*`) is the editorial redesign. It replaces the earlier portfolio implementation (data/projects.json + Tailwind components).
 
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router) with React 19
 - **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS v4 via `@tailwindcss/postcss` (no `tailwind.config.ts` — theme defined in `globals.css` using `@theme`)
-- **Fonts:** Cormorant Garamond (display/headings), Shippori Mincho (Japanese body) — loaded via Google Fonts in `layout.tsx`
-- **Images:** Next.js `<Image>` with `fill` layout and `object-cover`
-- **Analytics:** Google Analytics (G-X8WPVNPQR9)
-- **SEO:** `sitemap.ts`, `robots.ts`, OpenGraph metadata per page
+- **Styling:** one stylesheet, `src/app/globals.css` (generated from the approved prototype; do not edit by hand — its header comment lists the two deliberate differences from the prototype). **Tailwind is not used and is not installed.** There is no PostCSS config.
+- **Fonts:** Source Serif 4, Noto Serif JP, IBM Plex Sans JP (and a small Noto Serif SC subset) — loaded from Google Fonts with `<link>` in `layout.tsx`
+- **Images:** `next/image` with explicit `width` / `height` / `sizes`
+- **Analytics:** Google Analytics (G-X8WPVNPQR9) — loaded only in release builds
+- **SEO:** `sitemap.ts`, `robots.ts`, per-page metadata (canonical, OpenGraph, Twitter)
 - **No test framework, no CMS, no database**
 
 ## Commands
 
-- `npm run dev` — Start development server
-- `npm run build` — Production build (static export)
-- `npm run lint` — ESLint (flat config via Next.js built-in)
-- `npm start` — Start production server
+- `npm run dev` — development server
+- `npm run build` — production build (runs `scripts/check-public.mjs` first)
+- `npm run typecheck` — `tsc --noEmit`
+- `npm start` — production server
+- `npm run lint` — ESLint 9 (flat config, `eslint.config.mjs`, `eslint-config-next` pinned to the Next.js version). Expected result: 0 errors, 2 warnings (`no-page-custom-font` for the Google Fonts links in `layout.tsx`). ESLint 10 is not usable yet: the plugins bundled in `eslint-config-next` only accept ESLint 9.
 
 ## Directory Structure
 
 ```
-office339/
-├── data/
-│   ├── projects.json       # All project data (~12 projects), sorted by `order`
-│   └── about.json          # Profile, bio, contact info
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx      # Root layout (Header, Footer, fonts, GA)
-│   │   ├── page.tsx        # Homepage — projects grouped by practice category
-│   │   ├── about/page.tsx  # About page
-│   │   ├── projects/[slug]/page.tsx  # Dynamic project detail pages
-│   │   ├── not-found.tsx   # 404 page
-│   │   ├── sitemap.ts      # Dynamic sitemap generation
-│   │   ├── robots.ts       # robots.txt generation
-│   │   └── globals.css     # Tailwind import + @theme (font vars)
-│   ├── components/
-│   │   ├── Header.tsx      # Client component ("use client") — mobile menu toggle
-│   │   ├── Footer.tsx      # Server component — copyright
-│   │   ├── ExhibitionSection.tsx  # Exhibition metadata grid (concept/artists/credits)
-│   │   ├── VideoSection.tsx       # YouTube/Vimeo embed parser
-│   │   └── Tagline.tsx     # Simple text display component
-│   └── lib/
-│       └── projects.ts     # Data access layer — typed helpers & interfaces
-├── public/
-│   └── images/
-│       ├── logo/           # Site logo and favicon
-│       ├── about/          # Profile photos
-│       └── projects/{slug}/ # Project images (hero.jpg, 01.jpg, etc.)
-├── next.config.ts          # Empty (default config)
-├── postcss.config.mjs      # @tailwindcss/postcss plugin
-└── tsconfig.json           # Strict TS, path alias @/* → src/*
+src/
+├── app/
+│   ├── layout.tsx                 # Root layout: metadata base, fonts, SiteShell, GA (release only)
+│   ├── page.tsx                   # Home
+│   ├── about/ chronology/ contact/ research/   # Static pages
+│   ├── projects/[slug]/page.tsx   # Practice detail (9 slugs, dynamicParams = false)
+│   ├── research/[slug]/page.tsx   # Research detail (5 slugs, dynamicParams = false)
+│   ├── not-found.tsx
+│   ├── sitemap.ts / robots.ts
+│   └── globals.css                # The whole stylesheet
+├── components/
+│   ├── Tree.tsx                   # Server component: renders a page's content tree
+│   └── SiteShell.tsx              # The only client component: header, menu dialog, footer, focus handling
+├── content/                       # Page content as JSON trees (generated — see below)
+│   ├── index.ts
+│   ├── pages/ practice/ research/
+└── lib/
+    └── content.ts                 # Types, SITE_URL, IS_RELEASE, page lookup, pageMetadata()
+public/images/
+├── practice/                      # 23 approved photographs (originals)
+├── logo.png
+└── og-default.png                 # Default OG image (logo only)
+scripts/
+├── check-public.mjs               # Fails the build if public/ differs from the manifest
+└── public-manifest.json           # Allowed files in public/ with SHA-256
 ```
 
 ## Architecture
 
-**Data flow:** `data/*.json` → `src/lib/projects.ts` (typed helpers) → Server Components
+**Data flow:** `src/content/**/*.json` → `src/lib/content.ts` → page → `<Tree>`
 
-- `src/lib/projects.ts` exports: `getAllProjects()`, `getProjectBySlug()`, `getAdjacentProjects()`, `getStatusLabel()`
-- Type interfaces: `Project`, `LocalizedText`, `Artist`
-- Projects have `status` (active/works/archive), `practice` (Site/Urban/Interface), `order` for sorting, `hidden` flag for filtering
+- Each JSON file is one page: `{ path, title, description, ogImage, tree }`. `tree` is the page's markup as nested `{ t, a, s, c }` nodes (tag, attributes, style, children).
+- `Tree` renders the nodes. `<img>` becomes `next/image`; internal `<a>` becomes `next/link`.
+- **The content JSON and `globals.css` are generated** from the approved design prototype, outside this repository. Do not hand-edit text, photo order or credits here: they are approved content. Change them in the source and regenerate.
+- Dynamic routes only serve slugs present in `src/content` (`dynamicParams = false`); anything else is 404.
 
-**Routing:**
-- `/` — Homepage, projects grouped by practice category (Site → Urban → Interface)
-- `/about` — Profile page
-- `/projects/[slug]` — Project detail, statically generated via `generateStaticParams()`
+**Old URLs:** `next.config.ts` → `redirects()` (all 307 for now).
 
-**Component model:** All server components except `Header.tsx` (client component for mobile menu state via `useState`/`useEffect`).
+**Release switch:** `OFFICE339_RELEASE=1` at build time.
+- Not set (default, local, preview): `noindex, nofollow` meta, `X-Robots-Tag` header, `robots.txt` disallows everything, no analytics.
+- Set (production only): indexable, `robots.txt` allows and points to the sitemap, analytics loaded.
 
-## Coding Conventions
+## Rules
 
-### TypeScript
-- Strict mode enabled. Use proper types — no `any`.
-- Path alias: `@/*` maps to `src/*`. Always use `@/` imports for project files.
-- JSON data imported directly into TS modules (e.g., `import projectsData from "../../data/projects.json"`).
-
-### Bilingual Content
-- All user-facing text uses `LocalizedText` type: `{ ja: string; en: string }`.
-- Japanese (`ja`) is the primary display language. English is shown as secondary/subtitle.
-
-### Styling
-- **Tailwind CSS v4 utility classes only** — no custom CSS classes, no CSS modules, no styled-components.
-- Mobile-first responsive design with `md:` breakpoint (768px).
-- Consistent layout: `max-w-7xl mx-auto px-6 md:px-12` for page containers.
-- Content sections use 12-column grid: `grid grid-cols-1 md:grid-cols-12` with `md:col-span-4` (label) / `md:col-span-8` (content).
-- Font theme vars defined in `globals.css` via `@theme` block: `--font-sans`, `--font-serif`, `--font-display`.
-- Hover effects: subtle scale transforms (`group-hover:scale-[1.02]`) and color transitions.
-- Header height: `h-18 md:h-24` — main content uses `pt-18 md:pt-24` to offset fixed header.
-
-### Images
-- All project images stored under `public/images/projects/{slug}/`.
-- Use Next.js `<Image>` with `fill` prop and `object-cover` for responsive images.
-- Always provide `sizes` attribute for performance.
-- Thumbnail is the first image in `images` array and also used as hero.
-
-### Project Data
-- Add new projects to `data/projects.json`. Each project requires: `slug`, `title`, `period`, `status`, `practice`, `role`, `description`, `thumbnail`, `images`, `externalUrl`, `artists`, `tags`, `order`.
-- `order` field controls sort order within practice groups. Lower = earlier.
-- Set `hidden: true` to exclude a project from display without deleting data.
-
-### Navigation
-- Prev/next project links are filtered within the same `practice` category, not global.
-- Back link on project pages goes to `/` (homepage), labeled "Practice".
-
-## Development Rules
-
-- All pages are statically generated at build time. No client-side data fetching, no API routes.
-- Minimize `"use client"` — only use when React hooks are required (currently only `Header.tsx`).
-- Keep components as server components by default.
-- No external state management libraries. State is derived from JSON data at build time.
-- Run `npm run build` to verify changes compile and generate correctly.
+- **`public/` is an allowlist.** Only files listed in `scripts/public-manifest.json` may be there; the build stops otherwise. Do not add photographs, documents or other assets without approval — anything in `public/` is reachable by URL even if nothing links to it.
+- Never commit internal ledgers, rights notes, unapproved photographs or review notes.
+- Canonical host is `https://www.office339.com` (`SITE_URL`). Use it for canonical, OG, sitemap.
+- Keep `SiteShell` the only client component unless hooks are really needed elsewhere.
+- TypeScript strict, no `any`. Use the `@/` alias for imports from `src/`.
+- Run `npm run build` and `npm run typecheck` before committing.
+- Do not push, open PRs, deploy, or change Vercel settings without explicit approval.

@@ -1,0 +1,25 @@
+// 生成物（scripts の外の生成器が書く）。手で編集しない。
+import type { Page } from "@/lib/content";
+import pages_home from "./pages/home.json";
+import practice_ganke_fes from "./practice/ganke-fes.json";
+import practice_shanghai_lights from "./practice/shanghai-lights.json";
+import practice_moere_summer_festival from "./practice/moere-summer-festival.json";
+import practice_artificial_garden from "./practice/artificial-garden.json";
+import practice_project_atami from "./practice/project-atami.json";
+import practice_weihai_696 from "./practice/weihai-696.json";
+import practice_shell_economics from "./practice/shell-economics.json";
+import practice_air from "./practice/air.json";
+import practice_filter_the_public from "./practice/filter-the-public.json";
+import pages_about from "./pages/about.json";
+import pages_research from "./pages/research.json";
+import research_irolog from "./research/irolog.json";
+import research_ai_nukadoko from "./research/ai-nukadoko.json";
+import research_ganke_world from "./research/ganke-world.json";
+import research_ryuiki from "./research/ryuiki.json";
+import research_shintoku_atlas from "./research/shintoku-atlas.json";
+import pages_chronology from "./pages/chronology.json";
+import pages_contact from "./pages/contact.json";
+import pages_not_found from "./pages/not-found.json";
+export const pages: Record<string, Page> = { "home": pages_home as unknown as Page, "about": pages_about as unknown as Page, "research": pages_research as unknown as Page, "chronology": pages_chronology as unknown as Page, "contact": pages_contact as unknown as Page, "not-found": pages_not_found as unknown as Page };
+export const practice: Record<string, Page> = { "ganke-fes": practice_ganke_fes as unknown as Page, "shanghai-lights": practice_shanghai_lights as unknown as Page, "moere-summer-festival": practice_moere_summer_festival as unknown as Page, "artificial-garden": practice_artificial_garden as unknown as Page, "project-atami": practice_project_atami as unknown as Page, "weihai-696": practice_weihai_696 as unknown as Page, "shell-economics": practice_shell_economics as unknown as Page, "air": practice_air as unknown as Page, "filter-the-public": practice_filter_the_public as unknown as Page };
+export const research: Record<string, Page> = { "irolog": research_irolog as unknown as Page, "ai-nukadoko": research_ai_nukadoko as unknown as Page, "ganke-world": research_ganke_world as unknown as Page, "ryuiki": research_ryuiki as unknown as Page, "shintoku-atlas": research_shintoku_atlas as unknown as Page };
