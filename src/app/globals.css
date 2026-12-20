@@ -715,3 +715,5 @@ html[data-intro="wait"] .msg::after{animation-play-state:paused}
  .re-iconf{max-width:144px}
  .ri .rf.rf-icon img{width:96px}
 }
+/* Release 05 案 A：Home の 6 枚を同じ 3:2 の枠にそろえる。引き伸ばさず切り取り、焦点は --fp（既定は中央）。詳細ページの写真は元の縦横比のまま */
+.er .it .f img{aspect-ratio:3/2;object-fit:cover;object-position:var(--fp,50% 50%)}
