@@ -1,5 +1,5 @@
 {
-  "note": "public/ に置いてよいファイルの一覧（パスと SHA-256）。写真 29 点・ロゴ・既定の OG 画像。（4.4b：images/research は本人のプロジェクトの実画面。素材台帳 deliver_4.4b/142）（4.4c：*-zoom.jpg は詳細の図表の原寸版）（4.4c 公開候補：流域・AIぬか床の画像は権利・本人確認待ちで外した。内部候補に残す）（4.4d：AIぬか床の 3 点は 2026-12-14 の本人許可で公開候補へ戻した。流域は外したまま）（4.5c：images/about/profile.jpg は Profile のポートレート。photo by Yukinori Tokoro。本人が掲載許諾ありと申告、2026-12-14。権利台帳 deliver_4.5c/221）（5.1a：images/practice/WHL-* と AIR-* の 6 点は Flickr の本人撮影。撮影者は鳥本健太と本人が回答、AIR 第1回の作品・制作風景は龍門藍さんの掲載許諾を取得済みと本人が回答、2026-12-15。許諾書の原本は未確認。素材台帳 deliver_5.1a）（Release 02：favicon.ico と images/og-image.png は旧サイトと同じファイル。外部に残る旧 URL のために置く）（Release 03：images/research/ryuiki-icon.png は流域アプリの正規アイコン原画を縮小したもの。地図と W05 のデータは含まない。地図の画面は Apple マップと W05 の掲載条件が未解決のため入れない）（Release 08：images/research/339l-cloth.jpg は 339L 試作 v0.1.0 の観察画面を一時コピーで描き、布の部分だけを切り出した合成の図。実物の写真・第三者の素材・個人情報・再観察の条件を含まない。本人の掲載決定 2026-12-21）",
+  "note": "public/ に置いてよいファイルの一覧（パスと SHA-256）。写真 29 点・ロゴ・既定の OG 画像。（4.4b：images/research は本人のプロジェクトの実画面。素材台帳 deliver_4.4b/142）（4.4c：*-zoom.jpg は詳細の図表の原寸版）（4.4c 公開候補：流域・AIぬか床の画像は権利・本人確認待ちで外した。内部候補に残す）（4.4d：AIぬか床の 3 点は 2026-12-14 の本人許可で公開候補へ戻した。流域は外したまま）（4.5c：images/about/profile.jpg は Profile のポートレート。photo by Yukinori Tokoro。本人が掲載許諾ありと申告、2026-12-14。権利台帳 deliver_4.5c/221）（5.1a：images/practice/WHL-* と AIR-* の 6 点は Flickr の本人撮影。撮影者は鳥本健太と本人が回答、AIR 第1回の作品・制作風景は龍門藍さんの掲載許諾を取得済みと本人が回答、2026-12-15。許諾書の原本は未確認。素材台帳 deliver_5.1a）（Release 02：favicon.ico と images/og-image.png は旧サイトと同じファイル。外部に残る旧 URL のために置く）（Release 03：images/research/ryuiki-icon.png は流域アプリの正規アイコン原画を縮小したもの。地図と W05 のデータは含まない。地図の画面は Apple マップと W05 の掲載条件が未解決のため入れない）（Release 08：images/research/339l-cloth.jpg は 339L 試作 v0.1.0 の観察画面を一時コピーで描き、布の部分だけを切り出した合成の図。実物の写真・第三者の素材・個人情報・再観察の条件を含まない。本人の掲載決定 2026-12-21）（Release 09：images/practice/GNK-home.jpg は Home の GANKE FES カードだけに使う。GANKE ARCHIVE 2026 トップの空撮の原本 after movie.mov の 1.0 秒のフレーム（文字なし）を 1620×1080 の 3:2 に切り出したもの。映像：細川幸多（GANKE の権利台帳による。空撮の操縦者は未確認）。2026-12-21 本人による office339 利用許諾済み確認。台帳には制作者が「細川幸多」と「未確認」の両方の記載がある。許諾はこの画像のこの用途に限る）",
   "files": {
     "favicon.ico": "3a56875b8b623db5f337ad7abb5e9d2bc05887f89c966c724b9b76a13c642c55",
     "images/about/profile.jpg": "c37719bb74f203e53fe270b75a7d2c3f55815bb0e843e5ce877dfa0439f12ba7",
@@ -24,6 +24,7 @@
     "images/practice/GNK-04.jpg": "f4cc00ab9a585d8a8ca946cbcd9e4008970013caf07b68bc2e27df6ff25c841b",
     "images/practice/GNK-06.jpg": "008b3ba9a85b2a6ab0f460a5180319516c033384aa9910914c962d257aca935f",
     "images/practice/GNK-hero.jpg": "913442c1c5d7ad264a590ff1d9dc3ab0805f56e3b87155093901cacc80ed3f14",
+    "images/practice/GNK-home.jpg": "4113eb3b47b4a76372cc0a64a4b7172a546e2bc0bb15e44737e1bfb96170b9d5",
     "images/practice/MSF-01.jpg": "8d36585f2e335e8fd5b6c1eb843d5d0d12f527a3f335b28883d6a67d651bb27b",
     "images/practice/MSF-03.jpg": "f7ef1307ff7e130d4c4d9b8c38f36dba4121097b5abd3ea1546010848ecc2b1d",
     "images/practice/MSF-34.jpg": "3309bf113c0aff98ac132c2c0e5d9a198b66a5350fd8176be12808d706bb6cdc",
