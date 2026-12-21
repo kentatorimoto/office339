@@ -25,9 +25,26 @@ function navKey(pathname: string): NavKey | "" {
 }
 
 // Home の #practice（写真の区画）へ来たときに、フォーカスを置く見出し。
-// スマホ縦は写真の位置に着くので h2 Practice、それ以外は先頭に着くので h1。条件は globals.css の Phase 4.7a／4.7b と同じ
+// 写真の位置に着く画面（スマホ縦と、Release 13 の幅 768px 以上・高さ 520px 以上）は h2 Practice、それ以外は先頭に着くので h1。
+// 条件は globals.css の Phase 4.7a／4.7b と Release 12B と同じ
 const landingId = (hash: string) =>
-  hash === "#practice" && window.matchMedia("(max-width:767px) and (orientation:portrait)").matches ? "s-p" : "h";
+  hash === "#practice" &&
+  window.matchMedia("(max-width:767px) and (orientation:portrait), (min-width:768px) and (min-height:520px)").matches
+    ? "s-p"
+    : "h";
+
+// Release 13：Home にいるときにロゴを押したら、途中や /#practice からでも先頭（宣言の画面）へ戻す。
+// Next.js は同じページへのリンクでは位置を変えないので、ここで先頭へ移し、#practice が付いていれば URL から外す（履歴に 1 つ積む）。
+// 動きは付けない（その場で先頭へ）。フェードは再生しない。修飾キー・中ボタン（新しいタブなど）はブラウザに任せる。
+// ほかのページからは、これまでどおり Next.js の移動で Home の先頭に着く。スクリプトなしでは通常のリンク（/ を読み込む）
+const toHomeTop = (ev: ReactMouseEvent) => {
+  if (window.location.pathname !== "/") return;
+  if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault();
+  if (window.location.hash) window.history.pushState(null, "", "/");
+  window.scrollTo(0, 0);
+  document.getElementById("h")?.focus({ preventScroll: true });
+};
 
 // いまいる /#practice と同じリンクをもう一度押すと、Next.js は着地先の名前を次の移動まで持ち越し、
 // 続けてロゴ（/）を押しても写真の位置に着いてしまう。同じ URL のときは Next.js に渡さず、ここで着地させる
@@ -269,7 +286,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       </a>
       <header className={scrolled ? "hd sc" : "hd"} inert={open}>
         <div className="w bar">
-          <Link className="brand bl" href="/" aria-label="office339 ホーム">
+          <Link className="brand bl" href="/" aria-label="office339 ホーム" onClick={toHomeTop}>
             {logo}
           </Link>
           <button
