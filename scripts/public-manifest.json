@@ -1,5 +1,5 @@
 {
-  "note": "public/ に置いてよいファイルの一覧（パスと SHA-256）。写真 29 点・ロゴ・既定の OG 画像。（4.4b：images/research は本人のプロジェクトの実画面。素材台帳 deliver_4.4b/142）（4.4c：*-zoom.jpg は詳細の図表の原寸版）（4.4c 公開候補：流域・AIぬか床の画像は権利・本人確認待ちで外した。内部候補に残す）（4.4d：AIぬか床の 3 点は 2026-12-14 の本人許可で公開候補へ戻した。流域は外したまま）（4.5c：images/about/profile.jpg は Profile のポートレート。photo by Yukinori Tokoro。本人が掲載許諾ありと申告、2026-12-14。権利台帳 deliver_4.5c/221）（5.1a：images/practice/WHL-* と AIR-* の 6 点は Flickr の本人撮影。撮影者は鳥本健太と本人が回答、AIR 第1回の作品・制作風景は龍門藍さんの掲載許諾を取得済みと本人が回答、2026-12-15。許諾書の原本は未確認。素材台帳 deliver_5.1a）（Release 02：favicon.ico と images/og-image.png は旧サイトと同じファイル。外部に残る旧 URL のために置く）（Release 03：images/research/ryuiki-icon.png は流域アプリの正規アイコン原画を縮小したもの。地図と W05 のデータは含まない。地図の画面は Apple マップと W05 の掲載条件が未解決のため入れない）",
+  "note": "public/ に置いてよいファイルの一覧（パスと SHA-256）。写真 29 点・ロゴ・既定の OG 画像。（4.4b：images/research は本人のプロジェクトの実画面。素材台帳 deliver_4.4b/142）（4.4c：*-zoom.jpg は詳細の図表の原寸版）（4.4c 公開候補：流域・AIぬか床の画像は権利・本人確認待ちで外した。内部候補に残す）（4.4d：AIぬか床の 3 点は 2026-12-14 の本人許可で公開候補へ戻した。流域は外したまま）（4.5c：images/about/profile.jpg は Profile のポートレート。photo by Yukinori Tokoro。本人が掲載許諾ありと申告、2026-12-14。権利台帳 deliver_4.5c/221）（5.1a：images/practice/WHL-* と AIR-* の 6 点は Flickr の本人撮影。撮影者は鳥本健太と本人が回答、AIR 第1回の作品・制作風景は龍門藍さんの掲載許諾を取得済みと本人が回答、2026-12-15。許諾書の原本は未確認。素材台帳 deliver_5.1a）（Release 02：favicon.ico と images/og-image.png は旧サイトと同じファイル。外部に残る旧 URL のために置く）（Release 03：images/research/ryuiki-icon.png は流域アプリの正規アイコン原画を縮小したもの。地図と W05 のデータは含まない。地図の画面は Apple マップと W05 の掲載条件が未解決のため入れない）（Release 08：images/research/339l-cloth.jpg は 339L 試作 v0.1.0 の観察画面を一時コピーで描き、布の部分だけを切り出した合成の図。実物の写真・第三者の素材・個人情報・再観察の条件を含まない。本人の掲載決定 2026-12-21）",
   "files": {
     "favicon.ico": "3a56875b8b623db5f337ad7abb5e9d2bc05887f89c966c724b9b76a13c642c55",
     "images/about/profile.jpg": "c37719bb74f203e53fe270b75a7d2c3f55815bb0e843e5ce877dfa0439f12ba7",
@@ -35,6 +35,7 @@
     "images/practice/WHL-01.jpg": "f986438e5f66900139e1d0f92c355f689474c27c5167ecb7a2ded858b5019c2f",
     "images/practice/WHL-09.jpg": "4bfa19ee3e686d2953f478d4b8605725b4882facfcbc60c54813540aa268ec2b",
     "images/practice/WHL-hero.jpg": "0502c62ef95dca13e098f57fde9221a29a7dd4fe8f7a7383eb00efbe3883a569",
+    "images/research/339l-cloth.jpg": "a2cea16f9165c394fd6b8a0d5b7ebec3ca86ceec9c43b0370c36d566bb77b773",
     "images/research/ai-nukadoko-detail.jpg": "93f040ee41f649b71257934d0d328dfb3815c64a7c4f03951cb077cf854b8f6c",
     "images/research/ai-nukadoko-list.jpg": "c37f2a219c707c0b13bdb23b8a01103d43de87d51189dbc3ef2dfef13736c665",
     "images/research/ai-nukadoko-zoom.jpg": "8eaeda5227e6b04d5af03b17d2162efc477f5e9ea27a51d2f68a8546fbde5064",
