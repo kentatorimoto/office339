@@ -16,6 +16,8 @@ export interface Page {
   description: string | null;
   ogImage: string | null;
   tree: TreeNode[];
+  /** 公開承認前の候補。検索エンジンに載せず、sitemap からも外す。 */
+  noindex?: boolean;
 }
 
 /** 正規のドメイン。本番は www へ転送しているので、www に揃える。 */
@@ -49,6 +51,7 @@ export function researchSlugs(): string[] {
 /** sitemap に載せる全ページのパス。 */
 export function allPaths(): string[] {
   return [...Object.values(pages), ...Object.values(practice), ...Object.values(research)]
+    .filter((p) => !p.noindex)
     .map((p) => p.path)
     .filter((p): p is string => p !== null);
 }
@@ -70,5 +73,6 @@ export function pageMetadata(page: Page): Metadata {
       images,
     },
     twitter: { card: "summary_large_image", title: page.title, description, images },
+    ...(page.noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
