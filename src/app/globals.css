@@ -717,3 +717,22 @@ html[data-intro="wait"] .msg::after{animation-play-state:paused}
 }
 /* Release 05 案 A：Home の 6 枚を同じ 3:2 の枠にそろえる。引き伸ばさず切り取り、焦点は --fp（既定は中央）。詳細ページの写真は元の縦横比のまま */
 .er .it .f img{aspect-ratio:3/2;object-fit:cover;object-position:var(--fp,50% 50%)}
+
+/* ===== Release 12B PC・タブレットの opening（候補。本人のレビュー前） =====
+   スマホ縦の 1 画面目（4.7a・4.8c）と同じ考え方を、幅 768px 以上・高さ 520px 以上に広げる。
+   1 画面目はロゴ・メニュー・宣言と余白だけ。写真はスクロールしてから現れる（最初の写真の上端＝最初に見える領域の下端）。
+   宣言は本文グリッドの左端のまま（中央揃えにしない）。上下はヘッダーの下の領域の中央より少し上（下の余白を 20svh、120〜240px で多めに。1440×900 で文字の中心が画面の 47% 前後）。
+   書体・大きさ・字間は 4.6a〜4.8a のまま。和文のフェード（4.8c）はそのまま使う。
+   画面下の縦線：宣言の左端に 1px×64px、下端から 40px。スマホと同じ動き（初回だけ上から下へ 1 度伸び、あとは静止）。飾りなので読み上げない。
+   高さは min-height で下限だけ決める。低い窓や拡大で高さ 520px 未満になるときは、これまで（4.6b）の表示に戻す。
+   「Practice」（/#practice）は、PC でも最初の写真の上に 72px あけて着く */
+@supports (height:100svh){
+@media (min-width:768px) and (min-height:520px){
+.home{padding-top:0}
+.msg{box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center;margin:0;min-height:calc(100vh - 73px);min-height:calc(100svh - 73px);padding:48px 0 clamp(120px,20svh,240px)}
+.msg::after{content:"";position:absolute;left:0;top:calc(100svh - 73px - 104px);width:1px;height:64px;background:var(--ink);transform-origin:top;pointer-events:none}
+html[data-intro] .msg::after{animation:cue .7s cubic-bezier(.2,0,.2,1) calc(var(--intro-d,.3s) + .6s) backwards}
+html[data-intro="wait"] .msg::after{animation-play-state:paused}
+#practice{scroll-margin-top:145px}
+}
+}
