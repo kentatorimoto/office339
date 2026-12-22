@@ -34,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="stylesheet"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC&display=swap&text=%E4%B8%96%E4%BA%8B%E5%8C%96%E5%9F%9F%E5%AA%92%E6%8C%88%E6%9C%AF%E6%9E%84%E7%82%B9%E7%89%A9%E7%94%A8%E7%95%8C%E7%9A%84%E7%AD%91%E7%BB%9D%E8%89%BA%E8%A7%A6%E8%B5%B7%E8%BF%9E%E9%9A%94%E9%A2%86%E8%8D%9F%E6%B5%B7%E4%B8%8A"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC&display=swap&text=%E4%B8%96%E4%BA%8B%E5%8C%96%E5%9F%9F%E5%AA%92%E6%8C%88%E6%9C%AF%E6%9E%84%E7%82%B9%E7%89%A9%E7%94%A8%E7%95%8C%E7%9A%84%E7%AD%91%E7%BB%9D%E8%89%BA%E8%A7%A6%E8%B5%B7%E8%BF%9E%E9%9A%94%E9%A2%86%E8%8D%9F%E6%B5%B7%E4%B8%8A%E4%B8%80%E4%B8%89%E4%B8%A4%E4%B8%AA%E4%B8%AD%E4%B9%8B%E4%BA%9A%E4%BA%A4%E4%BA%BA%E4%BB%99%E4%BB%A3%E4%BC%9A%E4%BD%91%E4%BD%9C%E5%88%98%E5%8F%AF%E5%8F%B7%E5%90%88%E5%92%8C%E5%9B%AD%E5%9B%BD%E5%9F%8E%E5%A3%B3%E5%A3%B9%E5%A4%96%E5%A4%B4%E5%A8%9F%E5%AD%99%E5%AE%BE%E5%B1%95%E5%BA%87%E5%BA%97%E5%BD%93%E5%BF%83%E6%88%91%E6%89%80%E6%8A%B1%E6%8B%A5%E6%91%A9%E6%97%A5%E6%98%9F%E6%A2%A6%E6%B5%81%E6%B5%8E%E6%B7%B7%E6%B9%BE%E6%BB%A4%E6%BB%A9%E7%99%BB%E7%A0%81%E7%BB%8F%E7%BB%BF%E7%BE%8E%E7%BE%A4%E8%80%81%E8%8A%B1%E8%B4%9D%E8%B8%AA%E8%BF%8E%E9%87%8E%E9%95%9C%E9%98%82%E9%9D%9E%E9%A3%98%E9%A5%AD%E9%A6%86%E9%BE%99"
           rel="stylesheet"
         />
       </head>
