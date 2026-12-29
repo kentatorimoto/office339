@@ -739,3 +739,8 @@ html[data-intro="wait"] .msg::after{animation-play-state:paused}
 #practice{scroll-margin-top:145px}
 }
 }
+
+/* ===== Release 34：Home Practice の補足文。題名 → 補足文 → 場所・年。既存の .hin（明朝）を流用し、句の切れ目（<wbr>）だけで折り返す ===== */
+.er.da .it .hin{max-width:none;font-size:15px;line-height:1.75;color:var(--ink);margin:4px 0 0}
+.er.da .it .hin+.meta{margin-top:6px}
+@media (max-width:767px){.er.da .it .hin{font-size:14.5px;line-height:1.75}}
