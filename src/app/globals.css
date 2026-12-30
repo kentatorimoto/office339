@@ -750,3 +750,6 @@ html[data-intro="wait"] .msg::after{animation-play-state:paused}
 
 /* FA20：文中の小さなリンクの押せる範囲を上下に広げる（見た目と行の配置は変えない） */
 @media (max-width:767px){main :is(p,li,dd,figcaption) a:not(.ext){position:relative}main :is(p,li,dd,figcaption) a:not(.ext)::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}}
+/* PE25 等高の画像列：比率を保ったまま高さをそろえる（.eqh を付けた列だけ） */
+@media (min-width:768px){.c-tri.eqh,.c-fly.eqh{display:flex;flex-wrap:nowrap;align-items:flex-start}.c-fly.eqh>.f{flex:var(--r) 1 0;min-width:0}}
+@media (max-width:767px){.c-fly.eqh{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 12px}.c-fly.eqh>.f{flex:var(--r) 1 calc(var(--r) * 33%);min-width:0}.c-fly.n4.eqh>.f{flex-basis:calc(var(--r) * 55%)}}
