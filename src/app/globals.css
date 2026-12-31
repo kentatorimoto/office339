@@ -98,6 +98,14 @@ section.block{margin-bottom:120px}
 /* 実践の頁の節（年・回・プログラムごとの見出しと日付） */
 .ps h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.5;margin:0 0 6px}
 .ps .meta{margin:0 0 12px}
+/* Practice 45：年次テーマを主見出しに（PROJECT ATAMI）、記録の区分見出しと作家ごとの見出し（AIR） */
+.ps h2.yt{font-size:30px;line-height:1.35;margin:0 0 8px}
+.ps h2.yt .yy{display:block;font-family:var(--sans);font-size:13px;line-height:1.6;letter-spacing:.06em;color:var(--ink2);margin:0 0 2px}
+.ps h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.5;margin:0 0 6px}
+.ps h3.st{font-size:19px;margin:18px 0 8px}
+.ps .body>h3.st:first-child{margin-top:0}
+.ps h2.rh{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.06em;line-height:1.6;color:var(--ink2);margin:0 0 20px}
+@media (max-width:767px){.ps h2.yt{font-size:26px}.ps h3.st{font-size:18px}}
 .cr{margin-top:88px}
 .cr h2{grid-column:1/4;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.06em;margin:12px 0 0}
 .cr dl{grid-column:4/13;margin:0;border-top:1px solid var(--rule)}
@@ -754,3 +762,13 @@ html[data-intro="wait"] .msg::after{animation-play-state:paused}
 @media (min-width:768px){.c-tri.eqh,.c-fly.eqh{display:flex;flex-wrap:nowrap;align-items:flex-start}.c-fly.eqh>.f{flex:var(--r) 1 0;min-width:0}}
 /* PVE31 スマホ：ポスター列は列幅をそろえ、一番横長の比率（--rmax）で共通の高さを決める。各画像は比率を保って左上にそろえ、切らない */
 @media (max-width:767px){.c-fly.eqh{display:grid;align-items:start;gap:16px 12px}.c-fly.eqh>.f{min-width:0;max-width:none}.c-fly.eqh>.f img{width:100%;height:auto;aspect-ratio:var(--rmax,0.7083);object-fit:contain;object-position:left top}}
+
+/* ===== Header 46（比較試作）：ヘッダーの横断する白帯と罫線をなくし、ロゴとメニューのボタンだけが本文の上に浮かぶ =====
+   ヘッダーは sticky のまま（初期位置の上余白と、各見出しの scroll-margin はこれまでどおり）。
+   透明な親は pointer-events:none にし、背後のリンク・動画を妨げない。操作できるのはロゴとボタンだけ。
+   メニューを開いたとき（.mn）の見た目は変えない */
+.hd{background:transparent;border-bottom:0;pointer-events:none}
+.hd.sc{border-bottom-color:transparent}
+.hd .brand,.hd .mb{pointer-events:auto}
+/* A：現行の 2 本線のまま。写真の上でも見えるよう、線の縁に細い白を添える（白地では見えない） */
+.hd .ic::before,.hd .ic::after{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
