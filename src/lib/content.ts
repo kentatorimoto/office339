@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pages, practice, research } from "@/content";
+import { records } from "@/content/records";
 
 export type TreeNode =
   | string
@@ -48,9 +49,18 @@ export function researchSlugs(): string[] {
   return Object.keys(research);
 }
 
+/** 案件の下に置く記録ページ（/projects/<slug>/record）。 */
+export function getRecord(slug: string): Page | undefined {
+  return records[slug];
+}
+
+export function recordSlugs(): string[] {
+  return Object.keys(records);
+}
+
 /** sitemap に載せる全ページのパス。 */
 export function allPaths(): string[] {
-  return [...Object.values(pages), ...Object.values(practice), ...Object.values(research)]
+  return [...Object.values(pages), ...Object.values(practice), ...Object.values(research), ...Object.values(records)]
     .filter((p) => !p.noindex)
     .map((p) => p.path)
     .filter((p): p is string => p !== null);
