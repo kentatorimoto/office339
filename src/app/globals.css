@@ -772,3 +772,6 @@ html[data-intro="wait"] .msg::after{animation-play-state:paused}
 .hd .brand,.hd .mb{pointer-events:auto}
 /* A：現行の 2 本線のまま。写真の上でも見えるよう、線の縁に細い白を添える（白地では見えない） */
 .hd .ic::before,.hd .ic::after{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+/* 節への直リンクで、見出しが固定ヘッダーの下に隠れないようにする */
+.ps h2[id],.ps h3[id]{scroll-margin-top:72px}
+@media (max-width:767px){.ps h2[id],.ps h3[id]{scroll-margin-top:96px}}
